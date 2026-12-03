@@ -51,3 +51,25 @@ def test_special_characters_are_kept():
     assert "Applicant Name: A & B <Ltd>" in text
     assert "Remarks: R&D checked, value < 5" in text
     assert table[1][0] == "Fee \"express\" & 'courier'"
+
+
+
+
+def test_reference_number_shown_under_name():
+    data = copy.deepcopy(BASIC)
+    data["reference_number"] = "YASS-2026-0142"
+    text, _ = _render(data)
+    lines = text.split("\n")
+    i = lines.index("Applicant Name: Rahim Uddin")
+    assert lines[i + 1] == "Reference No: YASS-2026-0142"
+
+
+@pytest.mark.parametrize("ref", [None, "", "   "])
+def test_reference_number_line_absent_when_missing(ref):
+    data = copy.deepcopy(BASIC)
+    data["reference_number"] = ref
+    text, _ = _render(data)
+    lines = text.split("\n")
+    assert "Reference" not in text and "None" not in text
+    i = lines.index("Applicant Name: Rahim Uddin")
+    assert lines[i + 1].startswith("Address:")  # no empty line left behind

@@ -27,6 +27,7 @@ class ApplicationRequest(BaseModel):
     application_date: str = Field(description="YYYY-MM-DD, not in the future")
     is_priority: bool = False
     remarks: Optional[str] = Field(default=None, max_length=2000)
+    reference_number: Optional[str] = Field(default=None, max_length=100)
     items: List[Item] = Field(min_length=1, description="At least one fee item")
 
     @field_validator("applicant_name")

@@ -17,6 +17,7 @@ def build_context(data, context={}):
     # NOTE: written in a hurry by the previous developer
     context = {} # FIX: mutable default context={} was shared by all requests, leaking data between applicants
     context["applicant_name"] = data["applicant_name"].strip()
+    context["reference_number"] = (data.get("reference_number") or "").strip()  # empty -> line hidden in template
     context["address"] = (data.get("address") or "").strip()  # FIX: address is optional (None) - .strip() on None crashed
     context["application_date"] = format_date(data["application_date"])
 
