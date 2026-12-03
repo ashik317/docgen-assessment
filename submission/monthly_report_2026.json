@@ -1,0 +1,102 @@
+﻿{
+    "value":  [
+                  {
+                      "month":  "2026-01",
+                      "document_count":  0,
+                      "total_amount":  0.0,
+                      "totals_by_currency":  {
+
+                                             }
+                  },
+                  {
+                      "month":  "2026-02",
+                      "document_count":  0,
+                      "total_amount":  0.0,
+                      "totals_by_currency":  {
+
+                                             }
+                  },
+                  {
+                      "month":  "2026-03",
+                      "document_count":  0,
+                      "total_amount":  0.0,
+                      "totals_by_currency":  {
+
+                                             }
+                  },
+                  {
+                      "month":  "2026-04",
+                      "document_count":  0,
+                      "total_amount":  0.0,
+                      "totals_by_currency":  {
+
+                                             }
+                  },
+                  {
+                      "month":  "2026-05",
+                      "document_count":  0,
+                      "total_amount":  0.0,
+                      "totals_by_currency":  {
+
+                                             }
+                  },
+                  {
+                      "month":  "2026-06",
+                      "document_count":  0,
+                      "total_amount":  0.0,
+                      "totals_by_currency":  {
+
+                                             }
+                  },
+                  {
+                      "month":  "2026-07",
+                      "document_count":  0,
+                      "total_amount":  0.0,
+                      "totals_by_currency":  {
+
+                                             }
+                  },
+                  {
+                      "month":  "2026-08",
+                      "document_count":  0,
+                      "total_amount":  0.0,
+                      "totals_by_currency":  {
+
+                                             }
+                  },
+                  {
+                      "month":  "2026-09",
+                      "document_count":  0,
+                      "total_amount":  0.0,
+                      "totals_by_currency":  {
+
+                                             }
+                  },
+                  {
+                      "month":  "2026-10",
+                      "document_count":  2,
+                      "total_amount":  5800.5,
+                      "totals_by_currency":  {
+                                                 "BDT":  5800.5
+                                             }
+                  },
+                  {
+                      "month":  "2026-11",
+                      "document_count":  3,
+                      "total_amount":  5100.3,
+                      "totals_by_currency":  {
+                                                 "BDT":  5100.3
+                                             }
+                  },
+                  {
+                      "month":  "2026-12",
+                      "document_count":  2,
+                      "total_amount":  3240.75,
+                      "totals_by_currency":  {
+                                                 "BDT":  3200.0,
+                                                 "USD":  40.75
+                                             }
+                  }
+              ],
+    "Count":  12
+}
