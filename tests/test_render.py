@@ -38,3 +38,16 @@ def test_amount_column_is_filled():
     assert len(amounts) == 2
     assert all(a.strip() for a in amounts), f"empty Amount cells: {table}"
     assert "2,500.50" in amounts[1]
+
+
+
+def test_special_characters_are_kept():
+    # Added: & and < used to be treated as XML markup and disappear from the document.
+    data = copy.deepcopy(BASIC)
+    data["applicant_name"] = "A & B <Ltd>"
+    data["remarks"] = "R&D checked, value < 5"
+    data["items"][0]["description"] = "Fee \"express\" & 'courier'"
+    text, table = _render(data)
+    assert "Applicant Name: A & B <Ltd>" in text
+    assert "Remarks: R&D checked, value < 5" in text
+    assert table[1][0] == "Fee \"express\" & 'courier'"
