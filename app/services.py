@@ -32,6 +32,7 @@ def build_context(data, context={}):
         new_item["amount_display"] = format_amount(item["amount"])
         items.append(new_item)
     context["items"] = items
+    context["currency"] = (data.get("currency") or "BDT").strip().upper()  # shown before every amount
     total = calculate_total(data["items"])
     context["total"] = total
     context["total_display"] = format_amount(total)

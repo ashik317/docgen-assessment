@@ -73,3 +73,20 @@ def test_reference_number_line_absent_when_missing(ref):
     assert "Reference" not in text and "None" not in text
     i = lines.index("Applicant Name: Rahim Uddin")
     assert lines[i + 1].startswith("Address:")  # no empty line left behind
+
+
+
+
+def test_default_currency_is_bdt_on_every_amount():
+    _, table = _render(BASIC)
+    assert table[1][1] == "BDT 1,500.00"
+    assert table[2][1] == "BDT 2,500.50"
+    assert table[-1] == ["Total", "BDT 4,000.50"]
+
+
+def test_custom_currency_on_every_amount():
+    data = copy.deepcopy(BASIC)
+    data["currency"] = "USD"
+    data["items"] = [{"description": "Fee", "amount": 15}, {"description": "Express", "amount": 0.75}]
+    _, table = _render(data)
+    assert [r[1] for r in table[1:]] == ["USD 15.00", "USD 0.75", "USD 15.75"]

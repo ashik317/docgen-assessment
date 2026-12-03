@@ -28,7 +28,18 @@ class ApplicationRequest(BaseModel):
     is_priority: bool = False
     remarks: Optional[str] = Field(default=None, max_length=2000)
     reference_number: Optional[str] = Field(default=None, max_length=100)
+    currency: Optional[str] = Field(default="BDT", description="3-letter code, e.g. BDT, USD")
     items: List[Item] = Field(min_length=1, description="At least one fee item")
+
+    @field_validator("currency")
+    @classmethod
+    def valid_currency(cls, v: Optional[str]) -> str:
+        if v is None:  # explicit null -> same as not sent
+            return "BDT"
+        v = v.strip().upper()
+        if not re.fullmatch(r"[A-Z]{3}", v):
+            raise ValueError("currency must be a 3-letter code such as BDT or USD")
+        return v
 
     @field_validator("applicant_name")
     @classmethod

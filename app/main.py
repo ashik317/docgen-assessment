@@ -26,6 +26,7 @@ def generate(request: ApplicationRequest):
         "id": doc_id,
         "file_path": str(file_path),
         "total": context["total_display"],
+        "currency": context["currency"],
     }
 
 
