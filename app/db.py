@@ -54,9 +54,12 @@ def list_documents(db_path=None):
 
 def search_documents(name, db_path=None):
     """Return records whose applicant name contains `name` (case-insensitive)."""
+    escaped = name.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")  # treat % and _ as normal text
     conn = get_connection(db_path)
-    query = f"SELECT * FROM documents WHERE applicant_name LIKE '%{name}%' ORDER BY id DESC"
-    rows = conn.execute(query).fetchall()
+    rows = conn.execute(  # FIX: bound parameter instead of f-string (SQL injection)
+        "SELECT * FROM documents WHERE applicant_name LIKE ? ESCAPE '\\' ORDER BY id DESC",
+        (f"%{escaped}%",),
+    ).fetchall()
     conn.close()
     return [dict(r) for r in rows]
 
