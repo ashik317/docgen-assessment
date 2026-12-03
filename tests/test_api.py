@@ -66,3 +66,33 @@ def test_documents_list_and_search(client):
     docs = client.get("/documents").json()
     assert docs[0]["applicant_name"] == "Sean O'Brien"
     assert len(client.get("/documents", params={"name": "O'Brien"}).json()) == 1
+
+
+def test_download(client):
+    doc_id = client.post("/generate", json=sample("request_basic.json")).json()["id"]
+    r = client.get(f"/documents/{doc_id}/download")
+    assert r.status_code == 200
+    assert r.content[:2] == b"PK"  # .docx is a zip file
+
+
+def test_download_unknown_id_is_404(client):
+    assert client.get("/documents/99999/download").status_code == 404
+
+
+def test_download_missing_file_is_404(client):
+    body = client.post("/generate", json=sample("request_basic.json")).json()
+    Path(body["file_path"]).unlink()
+    assert client.get(f"/documents/{body['id']}/download").status_code == 404
+
+
+def test_download_never_serves_files_outside_output(client):
+    doc_id = db.save_document("Evil", "C:/Windows/win.ini", 1)
+    assert client.get(f"/documents/{doc_id}/download").status_code == 404
+
+
+def test_monthly_report_endpoint(client):
+    client.post("/generate", json=sample("request_new_fields.json"))  # dated 2026-12-02, USD
+    r = client.get("/reports/monthly", params={"year": 2026})
+    assert r.status_code == 200
+    assert r.json()[11]["totals_by_currency"] == {"USD": 40.75}
+    assert client.get("/reports/monthly").status_code == 422
