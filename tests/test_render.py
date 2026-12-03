@@ -1,0 +1,40 @@
+import copy
+
+import pytest
+from docx import Document
+
+from app import services
+from app.services import build_context, render_document
+
+BASIC = {
+    "applicant_name": "Rahim Uddin",
+    "address": "Dhaka",
+    "application_date": "2026-12-03",
+    "is_priority": False,
+    "remarks": None,
+    "items": [
+        {"description": "Application fee", "amount": 1500},
+        {"description": "Document verification", "amount": 2500.5},
+    ],
+}
+
+
+@pytest.fixture(autouse=True)
+def tmp_output(tmp_path, monkeypatch):
+    monkeypatch.setattr(services, "OUTPUT_DIR", tmp_path)
+
+
+def _render(data):
+    path = render_document(build_context(copy.deepcopy(data)))
+    doc = Document(str(path))
+    text = "\n".join(p.text for p in doc.paragraphs)
+    table = [[c.text for c in row.cells] for row in doc.tables[0].rows]
+    return text, table
+
+
+def test_amount_column_is_filled():
+    _, table = _render(BASIC)
+    amounts = [row[1] for row in table if row[0] in ("Application fee", "Document verification")]
+    assert len(amounts) == 2
+    assert all(a.strip() for a in amounts), f"empty Amount cells: {table}"
+    assert "2,500.50" in amounts[1]
