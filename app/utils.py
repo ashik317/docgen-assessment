@@ -2,14 +2,22 @@
 
 import re
 from datetime import datetime
+from decimal import ROUND_HALF_UP, Decimal
+
+CENT = Decimal("0.01")
+
+
+def to_money(amount):
+    """Convert a number to an exact 2-decimal Decimal (str() avoids float errors)."""
+    return Decimal(str(amount)).quantize(CENT, rounding=ROUND_HALF_UP)
 
 
 def calculate_total(items):
-    """Return the sum of all item amounts."""
-    total = 0
-    for item in items: # FIX-2: range(len(items)-1) skipped the last item
-        total += item["amount"]
-    return total
+    """Return the sum of all item amounts, exact to 2 decimal places."""
+    total = Decimal("0")
+    for item in items:  # FIX: range(len(items) - 1) skipped the last item
+        total += to_money(item["amount"])  # FIX: Decimal instead of float (0.1+0.2 was 0.30000000000000004)
+    return float(total)
 
 
 def format_amount(amount):
