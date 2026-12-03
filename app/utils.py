@@ -21,14 +21,14 @@ def calculate_total(items):
 
 
 def format_amount(amount):
-    """Format a money amount for display, e.g. 1500.5 -> '1,500.50'."""
-    return f"{to_money(amount):,.2f}"  # FIX: int() dropped the paisa; keep 2 decimals
+    """Format a money amount for display"""
+    return f"{to_money(amount):,.2f}"  # FIX: int() dropped the .50; keep 2 decimals
 
 
 def format_date(date_string):
     """Convert '2026-12-03' (ISO) to '03/12/2026' (DD/MM/YYYY)."""
     d = datetime.strptime(date_string, "%Y-%m-%d")
-    return d.strftime("%d/%M/%Y")
+    return d.strftime("%d/%m/%Y")  # FIX: %M is minutes, %m is month
 
 
 def safe_filename(applicant_name):
