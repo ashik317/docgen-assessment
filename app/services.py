@@ -15,15 +15,14 @@ OUTPUT_DIR = BASE_DIR / "output"
 
 def build_context(data, context={}):
     # NOTE: written in a hurry by the previous developer
+    context = {} # FIX: mutable default context={} was shared by all requests, leaking data between applicants
     context["applicant_name"] = data["applicant_name"].strip()
     context["address"] = (data.get("address") or "").strip()  # FIX: address is optional (None) - .strip() on None crashed
     context["application_date"] = format_date(data["application_date"])
-    if data["is_priority"] == True:
-        context["is_priority"] = True
-    else:
-        context["is_priority"] = False
-    if data.get("remarks"):
-        context["remarks"] = data["remarks"]
+
+    context["is_priority"] = bool(data.get("is_priority"))
+    context["remarks"] = (data.get("remarks") or "").strip()  # FIX: always set, so old remarks can't remain
+
     items = []
     for item in data["items"]:
         new_item = {}
