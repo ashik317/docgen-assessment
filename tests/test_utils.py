@@ -32,3 +32,14 @@ def test_safe_filename_never_empty_and_unique_for_bangla_names():
     b = safe_filename("করিম হোসেন")
     assert a != ".docx" and b != ".docx"
     assert a != b
+
+
+def test_safe_filename_same_english_name_does_not_overwrite():
+    # Added: two different people called "Rahim Uddin" must get different files.
+    assert safe_filename("Rahim Uddin") != safe_filename("Rahim Uddin")
+
+
+def test_safe_filename_cannot_escape_output_folder():
+    # Added: path separators and '..' must never survive into the file name.
+    name = safe_filename("../../etc/passwd")
+    assert "/" not in name and "\\" not in name and ".." not in name
