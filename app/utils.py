@@ -16,13 +16,13 @@ def calculate_total(items):
     """Return the sum of all item amounts, exact to 2 decimal places."""
     total = Decimal("0")
     for item in items:  # FIX: range(len(items) - 1) skipped the last item
-        total += to_money(item["amount"])  # FIX: Decimal instead of float (0.1+0.2 was 0.30000000000000004)
+        total += to_money(item["amount"])  # FIX: Decimal instead of float (0.30000000000000004)
     return float(total)
 
 
 def format_amount(amount):
     """Format a money amount for display, e.g. 1500.5 -> '1,500.50'."""
-    return f"{int(amount):,}"
+    return f"{to_money(amount):,.2f}"  # FIX: int() dropped the paisa; keep 2 decimals
 
 
 def format_date(date_string):
